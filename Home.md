@@ -2,7 +2,7 @@ Welcome to the Advance wiki!
 
 Backend Framework:Node.js
 Wiki Documentation: GitHub
-API Documentation:Postman
+API Documentation:Postman, the url(http://localhost:5000/)
 -----------------------------------------------------------------------------------------------------------------
 CommuniCraft fosters collaborative creativity and connection through shared craft projects. This document outlines the robust backend API that powers the platform, enabling users to manage projects, connect through skills, plan collaboratively, share resources, and showcase their creations.
  	Project Library: A curated collection of craft projects with detailed information and filtering options.
@@ -11,7 +11,23 @@ CommuniCraft fosters collaborative creativity and connection through shared craf
  	Resource Sharing: Users can list available resources, promoting resourcefulness and reducing individual costs.
  	Showcase and Sharing: Users can share completed projects, fostering community engagement and inspiring others.
 ----------------------------------------------------------------------------------------------------------------------------
-
+The system:
+First : The user
+  Data Model:
+        email
+        username
+        password
+        location
+        photo
+    API Endpoints:
+        POST api/users: create user(Register)   
+        POST api/auth/login: Login
+        PUT  api/users/:ID : update user data
+        PUT  api/users/:id : upload user photo(profile picture),default photo is:"default.jpg"
+        GET  api/users : Get all user
+        GET  api/users/:id : Get user by id
+        DELETE  api/users/:id : Delete the user    
+           
 Core Features:
 1. Project Library:
 •	Data Model:
@@ -29,8 +45,8 @@ Core Features:
 •	GET /api/projects: Retrieve all projects.
 •	GET /api/projects/{id}: Retrieve a specific project by ID.
 •	POST /api/projects: Create a new project (admin or authenticated user required).
-•	PUT /api/projects/{id}: Update an existing project (admin or project owner required).
-•	DELETE /api/projects/{id}: Delete a project (admin or project owner required).
+•	PUT /api/projects/:id: Update an existing project (admin or project owner required).
+•	DELETE /api/projects/:id: Delete a project (admin or project owner required).
 2. Skill Matching:
 •	Data Model:
 •	User ID (unique identifier)
@@ -53,9 +69,9 @@ Core Features:
 •	Role (admin, collaborator)
 •	Permissions (e.g., view, edit, add tasks)
 •	API Endpoints:
-•	GET /api/projects/:id: Retrieve project name +team members for a specific project.
-•	POST /api/projects/:id: Add a team member to a project (project admin required).
-•	PUT /api/projects/:id: Update a team member's role or permissions (project admin required).
+•	GET /api/Collaborative/:id: Retrieve project name +team members for a specific project.
+•	POST /api/Collaborative/:id: Add a team member to a project (project admin required).
+•	PUT /api/Collaborative/:id: Update a team member's role or permissions (project admin required).
 •	DELETE /api/projects/:id/team/:memberId: Delete - remove a team member from the project (only admin)
 4. Resource Sharing:
 •	Data Model:
@@ -80,23 +96,12 @@ Core Features:
 •	Team
 
 •	API Endpoints:
-•	POST /api/projects/:id/showcases: Create a showcase for a project (project team member required).
-•	PUT /api/projects/:id/showcases/:showcaseId: Update a showcase (authenticated user and showcase creator required).
-•	DELETE /api/projects/:id/showcases/:showcaseId: Delete a showcase (authenticated user and showcase creator
+•	POST /api/showcases: Create a showcase for a project (project team member required).
+•	PUT /api/showcases/:showcaseId: Update a showcase (authenticated user and showcase creator required).
+•	DELETE /api/showcases/:showcaseId: Delete a showcase (authenticated user and showcase creator
 
 
-** External API: the api sent the city then get the tempurture :GET :/:city 
-**send email to user with weather data for the city API:  Get: /:city/:email : Route to fetch weather data and send email
- **** User Authintication  API Endpoints:
-   * POST:/api/auth/login :User Authintication Login
-   * POST /api/users: create new user with photo
-   * PUT /api/auth/:id: update user with photo
-   * Get  /api/users: Get all users 
-   * Get  /api/users/:id: Get  users by id 
-   * Delete/api/users/:id: Delete users by id 
-  
-    
-
-
-
-
+** External API: the api sent the city then get the tempurture,GET api/weather/:city 
+**send email to user with weather data for the city API: Get api/mail/:city/:email : Route to fetch weather data and send email
+also when user signup successfully: send email with this msg"Welcome to our platform! Your account has been successfully created." + the weather in our city.
+ 
